@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tacos El Gallo Rey — Brooklyn Taco Truck</title>
+<meta name="description" content="Tacos El Gallo Rey — Mexican food truck on 86th St, Brooklyn. Tacos, burritos, quesadillas. Open till 2AM. Dine-in, curbside pickup, delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#211710;
+    --ink-soft:#2c2016;
+    --masa:#f4e8ca;
+    --masa-dim:#e9d9ae;
+    --chili:#c3291f;
+    --chili-deep:#951d17;
+    --marigold:#eea836;
+    --avocado:#6f7a3c;
+    --smoke:#a99c86;
+    --line: rgba(244,232,202,0.14);
+    --shadow: 0 18px 40px rgba(0,0,0,0.35);
+    --radius: 14px;
+    --disp: "Big Shoulders Display", sans-serif;
+    --body: "Work Sans", sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--masa);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  h1,h2,h3{font-family:var(--disp);text-transform:uppercase;margin:0;letter-spacing:0.01em;}
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--marigold);
+  }
+  :focus-visible{
+    outline:3px solid var(--marigold);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(33,23,16,0.92);
+    backdrop-filter:saturate(140%) blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;
+    max-width:1180px;margin:0 auto;
+  }
+  .brandmark{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .brandmark svg{width:34px;height:34px;flex:none;}
+  .brandmark span{
+    font-family:var(--disp); font-weight:800; font-size:1.05rem;
+    letter-spacing:0.02em; text-transform:uppercase; line-height:1;
+  }
+  .brandmark span small{display:block;font-family:var(--mono);font-size:0.55rem;letter-spacing:0.18em;color:var(--smoke);font-weight:500;text-transform:uppercase;}
+  .nav-links{display:none; gap:28px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    font-family:var(--mono); font-size:0.78rem; letter-spacing:0.06em; text-transform:uppercase;
+    text-decoration:none; color:var(--masa-dim); padding:6px 2px; border-bottom:2px solid transparent;
+    transition:color .2s, border-color .2s;
+  }
+  .nav-links a.active, .nav-links a:hover{color:var(--marigold); border-color:var(--marigold);}
+  .nav-cta{display:none; align-items:center; gap:10px;}
+  .btn{
+    font-family:var(--mono); font-size:0.75rem; letter-spacing:0.05em; text-transform:uppercase;
+    padding:10px 16px; border-radius:999px; text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--line); transition:transform .15s ease, background .2s, border-color .2s;
+    white-space:nowrap;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-solid{background:var(--chili); border-color:var(--chili); color:var(--masa);}
+  .btn-solid:hover{background:var(--chili-deep);}
+  .btn-ghost{color:var(--masa-dim);}
+  .btn-ghost:hover{border-color:var(--marigold); color:var(--marigold);}
+  .burger{display:flex; width:40px;height:40px;align-items:center;justify-content:center;background:none;border:1px solid var(--line);border-radius:8px;color:var(--masa);}
+  .burger span{display:block;width:18px;height:2px;background:currentColor;position:relative;}
+  .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;}
+  .burger span::before{top:-6px;} .burger span::after{top:6px;}
+  .mobile-panel{
+    display:none; flex-direction:column; gap:2px; padding:8px 24px 18px;
+    border-bottom:1px solid var(--line); background:rgba(33,23,16,0.98);
+  }
+  .mobile-panel.open{display:flex;}
+  .mobile-panel a{
+    padding:12px 4px; text-decoration:none; color:var(--masa-dim); font-family:var(--mono);
+    font-size:0.85rem; text-transform:uppercase; letter-spacing:0.06em; border-bottom:1px solid var(--line);
+  }
+  .mobile-panel a:last-child{border-bottom:none;}
+  @media (min-width:860px){
+    .nav-links{display:flex;}
+    .nav-cta{display:flex;}
+    .burger{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    padding:64px 0 40px;
+    background:
+      radial-gradient(circle at 82% 12%, rgba(238,168,54,0.16), transparent 55%),
+      radial-gradient(circle at 8% 90%, rgba(195,41,31,0.18), transparent 50%),
+      var(--ink);
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1fr; gap:36px; align-items:center;
+  }
+  .hero-copy .eyebrow{margin-bottom:14px;display:block;}
+  .hero h1{
+    font-size:clamp(2.6rem, 11vw, 5.4rem);
+    font-weight:900; line-height:0.94; color:var(--masa);
+  }
+  .hero h1 .accent{color:var(--chili); -webkit-text-stroke:0px;}
+  .hero-sub{
+    max-width:480px; margin-top:18px; color:var(--masa-dim); font-size:1.05rem;
+  }
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-top:26px;}
+  .hero-meta{
+    display:flex; flex-wrap:wrap; gap:18px; margin-top:30px; padding-top:22px; border-top:1px solid var(--line);
+    font-family:var(--mono); font-size:0.82rem; color:var(--smoke);
+  }
+  .hero-meta strong{color:var(--marigold); font-weight:600;}
+  .hero-art{position:relative; display:flex; justify-content:center;}
+  .hero-art svg{width:min(340px, 78vw); height:auto;}
+  .steam{transform-origin:center bottom; animation:rise 4s ease-in-out infinite;}
+  .steam.s2{animation-delay:0.7s;}
+  .steam.s3{animation-delay:1.4s;}
+  @keyframes rise{
+    0%{opacity:0; transform:translateY(6px) scale(0.9);}
+    30%{opacity:0.7;}
+    100%{opacity:0; transform:translateY(-30px) scale(1.15);}
+  }
+  .comb{transform-origin: 60px 40px; animation:combwag 2.6s ease-in-out infinite;}
+  @keyframes combwag{
+    0%,100%{transform:rotate(0deg);} 50%{transform:rotate(4deg);}
+  }
+  .fade-up{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .fade-up.in{opacity:1; transform:translateY(0);}
+
+  @media (min-width:900px){
+    .hero-grid{grid-template-columns:1.15fr 0.85fr;}
+  }
+
+  /* ---------- INFO STRIP ---------- */
+  .info-strip{
+    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
+    background:var(--ink-soft);
+  }
+  .info-grid{
+    display:grid; grid-template-columns:1fr; gap:0;
+  }
+  .info-cell{
+    padding:22px 24px; border-bottom:1px solid var(--line);
+    display:flex; flex-direction:column; gap:4px;
+  }
+  .info-cell:last-child{border-bottom:none;}
+  .info-cell .label{font-family:var(--mono); font-size:0.68rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--smoke);}
+  .info-cell .value{font-size:1rem; font-weight:600; color:var(--masa);}
+  .stars{color:var(--marigold); letter-spacing:1px;}
+  @media (min-width:700px){
+    .info-grid{grid-template-columns:repeat(4,1fr);}
+    .info-cell{border-bottom:none; border-right:1px solid var(--line);}
+    .info-cell:last-child{border-right:none;}
+  }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:84px 0; scroll-margin-top:84px;}
+  .section-head{max-width:640px; margin-bottom:46px;}
+  .section-head .eyebrow{margin-bottom:10px; display:block;}
+  .section-head h2{font-size:clamp(2rem,5.5vw,3rem); font-weight:800; color:var(--masa);}
+  .section-head p{color:var(--masa-dim); margin-top:14px; font-size:1.02rem; max-width:520px;}
+  .alt{background:var(--masa); color:var(--ink);}
+  .alt .eyebrow{color:var(--chili-deep);}
+  .alt .section-head h2{color:var(--ink);}
+  .alt .section-head p{color:#5a4d38;}
+
+  /* ---------- OVERVIEW ---------- */
+  .overview-grid{display:grid; grid-template-columns:1fr; gap:28px;}
+  .overview-card{
+    background:var(--ink-soft); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px; display:flex; flex-direction:column; gap:10px;
+  }
+  .overview-card h3{font-size:1.15rem; color:var(--marigold); font-weight:700; letter-spacing:0.01em;}
+  .overview-card p{color:var(--masa-dim); font-size:0.96rem; margin:0;}
+  .overview-quote{
+    border-left:3px solid var(--chili); padding-left:16px; font-family:var(--body); font-style:italic; color:var(--masa);
+  }
+  @media (min-width:760px){
+    .overview-grid{grid-template-columns:1.3fr 1fr;}
+  }
+  .popular-times{margin-top:36px;}
+  .pt-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:16px; flex-wrap:wrap; gap:8px;}
+  .pt-head h3{font-size:1rem; color:var(--masa); font-weight:700; text-transform:none; font-family:var(--body);}
+  .pt-note{font-family:var(--mono); font-size:0.72rem; color:var(--smoke); text-transform:uppercase; letter-spacing:0.08em;}
+  .pt-chart{
+    display:grid; grid-template-columns:repeat(7,1fr); gap:8px; align-items:end;
+    height:150px; background:var(--ink-soft); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 14px 10px;
+  }
+  .pt-bar{display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:6px;}
+  .pt-bar .fill{
+    width:70%; background:linear-gradient(180deg, var(--marigold), var(--chili));
+    border-radius:6px 6px 2px 2px; height:0%; transition:height 1.1s cubic-bezier(.2,.8,.2,1);
+  }
+  .pt-bar .tick{font-family:var(--mono); font-size:0.62rem; color:var(--smoke);}
+
+  /* ---------- ROOSTER DIVIDER ---------- */
+  .divider{
+    position:relative; height:70px; overflow:hidden; background:var(--ink);
+    border-top:1px dashed var(--line); border-bottom:1px dashed var(--line);
+  }
+  .divider svg{position:absolute; bottom:6px; left:-80px; width:60px; opacity:0;}
+  .divider svg.walk{animation:walk 3.4s ease-in-out forwards;}
+  @keyframes walk{
+    0%{left:-80px; opacity:0;}
+    8%{opacity:1;}
+    92%{opacity:1;}
+    100%{left:calc(100% + 20px); opacity:0;}
+  }
+  .divider .track{position:absolute; inset:0; display:flex; align-items:center;}
+  .divider .track::before{content:""; display:block; width:100%; border-top:1px dotted var(--line); margin-left:24px; margin-right:24px;}
+
+  /* ---------- MENU ---------- */
+  .menu-tabs{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px;}
+  .menu-tab{
+    font-family:var(--mono); font-size:0.75rem; letter-spacing:0.05em; text-transform:uppercase;
+    padding:9px 16px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--masa-dim);
+    cursor:pointer; transition:all .2s;
+  }
+  .menu-tab.active{background:var(--chili); color:var(--masa); border-color:var(--chili);}
+  .menu-group{display:none;}
+  .menu-group.active{display:block;}
+  .menu-list{display:grid; grid-template-columns:1fr; gap:0; border-top:1px solid var(--line);}
+  .menu-item{
+    display:flex; justify-content:space-between; gap:16px; padding:20px 0; border-bottom:1px solid var(--line);
+    transition:padding-left .2s, background .2s;
+  }
+  .menu-item:hover{padding-left:10px; background:rgba(238,168,54,0.05);}
+  .menu-item .mi-left{max-width:70%;}
+  .menu-item h4{margin:0 0 4px; font-family:var(--body); font-weight:700; font-size:1.02rem; color:var(--masa); text-transform:none;}
+  .menu-item p{margin:0; color:var(--smoke); font-size:0.88rem;}
+  .menu-item .price{font-family:var(--mono); font-weight:600; color:var(--marigold); white-space:nowrap; align-self:flex-start;}
+  .menu-flag{
+    display:inline-block; margin-left:8px; font-family:var(--mono); font-size:0.62rem; letter-spacing:0.06em;
+    color:var(--chili); border:1px solid var(--chili); padding:1px 6px; border-radius:999px; vertical-align:middle;
+  }
+
+  /* ---------- REVIEWS ---------- */
+  .rev-summary{
+    display:flex; align-items:center; gap:22px; margin-bottom:40px; flex-wrap:wrap;
+  }
+  .rev-score{font-family:var(--disp); font-size:3.6rem; font-weight:900; color:var(--marigold); line-height:1;}
+  .rev-summary .stars{font-size:1.3rem;}
+  .rev-summary .count{font-family:var(--mono); font-size:0.8rem; color:var(--smoke);}
+  .rev-grid{display:grid; grid-template-columns:1fr; gap:22px;}
+  .rev-card{
+    background:var(--ink-soft); border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+    display:flex; flex-direction:column; gap:12px;
+  }
+  .rev-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px;}
+  .rev-name{font-weight:700; color:var(--masa); font-size:0.98rem;}
+  .rev-meta{font-family:var(--mono); font-size:0.68rem; color:var(--smoke); text-transform:uppercase; letter-spacing:0.05em; margin-top:2px;}
+  .rev-card p{margin:0; color:var(--masa-dim); font-size:0.95rem;}
+  .rev-card .stars{font-size:0.9rem;}
+  @media (min-width:780px){
+    .rev-grid{grid-template-columns:repeat(3,1fr);}
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:1fr; gap:36px;}
+  .about-copy p{max-width:520px; margin-bottom:16px;}
+  .about-list{list-style:none; padding:0; margin:22px 0 0; display:flex; flex-wrap:wrap; gap:10px;}
+  .about-list li{
+    font-family:var(--mono); font-size:0.76rem; letter-spacing:0.04em; text-transform:uppercase;
+    border:1px solid var(--chili-deep); color:var(--ink); background:rgba(195,41,31,0.08);
+    padding:8px 14px; border-radius:999px;
+  }
+  .about-map{
+    border:1px solid #d8c79b; border-radius:var(--radius); overflow:hidden; background:#e9dbb4;
+    padding:26px; display:flex; flex-direction:column; gap:14px;
+  }
+  .about-map .addr{font-family:var(--mono); font-size:0.92rem; color:var(--ink); line-height:1.7;}
+  .about-map .hrs{display:flex; justify-content:space-between; font-size:0.88rem; padding:6px 0; border-bottom:1px dashed #cbb989;}
+  .about-map .hrs:last-of-type{border-bottom:none;}
+  @media (min-width:860px){ .about-grid{grid-template-columns:1.2fr 1fr;} }
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:44px 0 36px; border-top:1px solid var(--line);}
+  .foot-grid{display:flex; flex-wrap:wrap; justify-content:space-between; gap:24px; align-items:center;}
+  .foot-brand{display:flex; align-items:center; gap:10px;}
+  .foot-brand svg{width:26px;height:26px;}
+  .foot-note{font-family:var(--mono); font-size:0.72rem; color:var(--smoke); letter-spacing:0.04em;}
+  .foot-links{display:flex; gap:18px; list-style:none; padding:0; margin:0;}
+  .foot-links a{font-family:var(--mono); font-size:0.78rem; text-decoration:none; color:var(--masa-dim);}
+  .foot-links a:hover{color:var(--marigold);}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="brandmark">
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="30" cy="30" r="29" stroke="#eea836" stroke-width="2"/>
+        <path d="M18 40c2-10 6-16 12-16s10 6 12 16" stroke="#f4e8ca" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M22 26c-2-6 1-10 3-8 1 2-1 5-3 8Z" fill="#c3291f"/>
+        <path d="M28 24c-1-7 2-11 4-9 1 2-1 6-4 9Z" fill="#eea836"/>
+        <path d="M34 26c0-7 3-10 5-8 1 2-1 6-5 8Z" fill="#c3291f"/>
+        <circle cx="30" cy="34" r="2" fill="#211710"/>
+        <path d="M27 38c1 2 5 2 6 0" stroke="#211710" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span>El Gallo Rey<small>Taco Truck · Brooklyn</small></span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="tel:+19295596622">(929) 559-6622</a>
+      <a class="btn btn-solid" href="https://www.google.com/maps/search/?api=1&query=1901+86th+St+Brooklyn+NY+11214" target="_blank" rel="noopener">Directions</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-panel">
+      <span></span>
+    </button>
+  </div>
+  <div class="mobile-panel" id="mobile-panel">
+    <a href="#overview">Overview</a>
+    <a href="#menu">Menu</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#about">About</a>
+    <a href="tel:+19295596622">Call (929) 559-6622</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=1901+86th+St+Brooklyn+NY+11214" target="_blank" rel="noopener">Get directions</a>
+  </div>
+</nav>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy fade-up">
+        <span class="eyebrow">Bensonhurst, Brooklyn · Open till 2AM</span>
+        <h1>TACOS<br><span class="accent">EL GALLO</span><br>REY</h1>
+        <p class="hero-sub">A curbside truck on 86th St plating up al pastor, carne asada, and a burrito the regulars won't stop ordering — chef's hat on, knives sharp, since day one.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="tel:+19295596622">Call to order · (929) 559-6622</a>
+          <a class="btn btn-ghost" href="#menu">See the menu</a>
+        </div>
+        <div class="hero-meta">
+          <span><strong>4.2</strong> ★ · 18 reviews</span>
+          <span><strong>$10–20</strong> per person</span>
+          <span>Dine-in · Curbside · Delivery</span>
+        </div>
+      </div>
+      <div class="hero-art fade-up">
+        <svg viewBox="0 0 320 320" aria-hidden="true">
+          <g class="steam s1"><path d="M120 90c-10 14 12 18 2 34" stroke="#a99c86" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+          <g class="steam s2"><path d="M160 82c-10 14 12 18 2 34" stroke="#a99c86" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+          <g class="steam s3"><path d="M200 90c-10 14 12 18 2 34" stroke="#a99c86" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+          <ellipse cx="160" cy="240" rx="120" ry="14" fill="#000" opacity="0.25"/>
+          <path d="M60 200c0-18 12-30 30-30h140c18 0 30 12 30 30v10c0 8-6 14-14 14H74c-8 0-14-6-14-14z" fill="#c3291f"/>
+          <rect x="70" y="150" width="180" height="52" rx="10" fill="#eea836"/>
+          <rect x="70" y="150" width="180" height="14" rx="7" fill="#f4e8ca" opacity="0.85"/>
+          <circle cx="110" cy="232" r="16" fill="#211710"/>
+          <circle cx="210" cy="232" r="16" fill="#211710"/>
+          <circle cx="110" cy="232" r="6" fill="#a99c86"/>
+          <circle cx="210" cy="232" r="6" fill="#a99c86"/>
+          <g class="comb">
+            <path d="M138 128c-4-10 3-16 6-12 2 3-1 8-6 12Z" fill="#c3291f"/>
+            <path d="M148 124c-2-11 5-17 8-13 2 3-2 9-8 13Z" fill="#eea836"/>
+            <path d="M158 128c0-11 6-16 9-12 2 3-3 8-9 12Z" fill="#c3291f"/>
+          </g>
+          <circle cx="150" cy="140" r="14" fill="#f4e8ca"/>
+          <circle cx="154" cy="139" r="2" fill="#211710"/>
+          <path d="M148 300h4v-30h4l-6-24-6 24h4z" fill="#6f7a3c"/>
+          <text x="160" y="178" text-anchor="middle" font-family="Big Shoulders Display, sans-serif" font-weight="800" font-size="20" fill="#211710" letter-spacing="1">GALLO REY</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="info-strip">
+    <div class="wrap info-grid">
+      <div class="info-cell fade-up">
+        <span class="label">Rating</span>
+        <span class="value stars" aria-hidden="true">★★★★☆</span>
+        <span class="value">4.2 · 18 reviews</span>
+      </div>
+      <div class="info-cell fade-up">
+        <span class="label">Hours today</span>
+        <span class="value">Open now</span>
+        <span class="value" style="font-weight:400; color:var(--masa-dim); font-size:0.85rem;">Closes 2 AM · holiday hours may vary</span>
+      </div>
+      <div class="info-cell fade-up">
+        <span class="label">Typical spend</span>
+        <span class="value">$10–20 <span style="color:var(--masa-dim); font-weight:400; font-size:0.85rem;">per person</span></span>
+      </div>
+      <div class="info-cell fade-up">
+        <span class="label">Address</span>
+        <a class="value" style="text-decoration:none;" href="https://www.google.com/maps/search/?api=1&query=1901+86th+St+Brooklyn+NY+11214" target="_blank" rel="noopener">1901 86th St, Brooklyn</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="overview">
+    <div class="wrap">
+      <div class="section-head fade-up">
+        <span class="eyebrow">Overview</span>
+        <h2>Curbside, not corporate.</h2>
+        <p>Parked on 86th St since before it had a following, El Gallo Rey runs the way a good taco truck should: one grill, one knife-sharp chef, and a menu that doesn't change because it doesn't need to.</p>
+      </div>
+      <div class="overview-grid">
+        <div class="overview-card fade-up">
+          <h3>What people show up for</h3>
+          <p class="overview-quote">"You know you found the right truck when the chef has his hat on and is sharpening knives before service."</p>
+          <p>Regulars point to the burrito first, then the al pastor — cooked to order, no shortcuts, even when the line runs long at peak hours.</p>
+        </div>
+        <div class="overview-card fade-up">
+          <h3>Good to know before you go</h3>
+          <p>Cash and card accepted on-site. Weekend dinner rushes can mean a wait — the kitchen is small on purpose. Delivery and curbside pickup are available if you'd rather skip the line.</p>
+          <p>Reported spend: <strong style="color:var(--marigold)">$10–20</strong> per person, based on 8 visitor reports.</p>
+        </div>
+      </div>
+
+      <div class="popular-times fade-up">
+        <div class="pt-head">
+          <h3>Typically busiest — Saturdays</h3>
+          <span class="pt-note">6 AM – 12 AM</span>
+        </div>
+        <div class="pt-chart" id="pt-chart">
+          <div class="pt-bar"><div class="fill" data-h="8"></div><span class="tick">6a</span></div>
+          <div class="pt-bar"><div class="fill" data-h="22"></div><span class="tick">9a</span></div>
+          <div class="pt-bar"><div class="fill" data-h="58"></div><span class="tick">12p</span></div>
+          <div class="pt-bar"><div class="fill" data-h="46"></div><span class="tick">3p</span></div>
+          <div class="pt-bar"><div class="fill" data-h="88"></div><span class="tick">6p</span></div>
+          <div class="pt-bar"><div class="fill" data-h="97"></div><span class="tick">9p</span></div>
+          <div class="pt-bar"><div class="fill" data-h="34"></div><span class="tick">12a</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">
+    <div class="track"></div>
+    <svg id="rooster-walk" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 34h2v-8l-3-6 3 1v-6l7 4 4-1 6 2 3 5c3 0 5 2 5 5v3h2" stroke="#eea836" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="23" cy="12" r="4" fill="#f4e8ca"/>
+      <path d="M21 8c-1-3 1-5 2-4 1 1-0 3-2 4Z" fill="#c3291f"/>
+    </svg>
+  </div>
+
+  <section id="menu" class="alt">
+    <div class="wrap">
+      <div class="section-head fade-up">
+        <span class="eyebrow">Menu</span>
+        <h2>What's on the grill</h2>
+        <p>Every taco is made to order on a flat-top that never fully cools down. Tortillas are warmed twice. Salsa is free and you should ask for the green one.</p>
+      </div>
+
+      <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+        <button class="menu-tab active" data-tab="tacos" role="tab" aria-selected="true">Tacos</button>
+        <button class="menu-tab" data-tab="mains" role="tab" aria-selected="false">Burritos &amp; Quesadillas</button>
+        <button class="menu-tab" data-tab="sides" role="tab" aria-selected="false">Sides</button>
+        <button class="menu-tab" data-tab="drinks" role="tab" aria-selected="false">Drinks</button>
+      </div>
+
+      <div class="menu-group active" id="tab-tacos">
+        <div class="menu-list">
+          <div class="menu-item"><div class="mi-left"><h4>Al Pastor</h4><p>Marinated pork off the trompo, pineapple, onion, cilantro.</p></div><span class="price">$3.75</span></div>
+          <div class="menu-item"><div class="mi-left"><h4>Carne Asada</h4><p>Grilled steak, charred onion, salsa verde.</p></div><span class="price">$3.95</span></div>
+          <div class="menu-item"><div class="mi-left"><h4>Lengua</h4><p>Slow-braised beef tongue, white onion, lime.</p></div><span class="price">$4.25</span></div>
+          <div class="menu-item"><div class="mi-left"><h4>Pollo Asado</h4><p>Achiote-grilled chicken thigh, pickled red onion.</p></div><span class="price">$3.75</span></div>
+          <div class="menu-item"><div class="mi-left"><h4>Chorizo</h4><p>House chorizo, potato, crema, cotija.</p></div><span class="price">$3.75</span></div>
+          <div class="menu-item"><div class="mi-left"><h4>Nopal (veg)</h4><p>Charred cactus, queso fresco, pico de gallo.</p></div><span class="price">$3.50</span></div>
+        </div>
+      </div>
+
+      <div class="menu-group" id="tab-mains">
+        <div class="menu-list">
+          <div class="menu-item"><div class="mi-left"><h4>El Gallo Rey Burrito<span class="menu-flag">Regulars' pick</span></h4><p>Al pastor, rice, beans, crema, salsa, melted cheese, foil-wrapped and grilled.</p></div><span class="price">$12.00</span></div>
+          <div class="menu-item"><div class="mi-left"><h4>Carne Asada Burrito</h4><p>Steak, rice, beans, guac, pico de gallo.</p></div><span class="price">$12.50</span></div>
+          <div class="menu-item"><div class="mi-left"><h4>Quesadilla de Asada</h4><p>Griddled flour tortilla, steak, oaxaca cheese.</p></div><span class="price">$10.00</span></div>
+          <div class="menu-item"><div class="mi-left"><h4>Quesadilla de Pollo</h4><p>Achiote chicken, oaxaca cheese, salsa roja.</p></div><span class="price">$9.50</span></div>
+          <div class="menu-item"><div class="mi-left"><h4>Torta El Rey</h4><p>Toasted roll, choice of meat, avocado, beans, jalapeño.</p></div><span class="price">$11.00</span></div>
+        </div>
+      </div>
+
+      <div class="menu-group" id="tab-sides">
+        <div class="menu-list">
+          <div class="menu-item"><div class="mi-left"><h4>Chips &amp; Guac</h4><p>Fresh-fried chips, avocado mashed to order.</p></div><span class="price">$6.00</span></div>
+          <div class="menu-item"><div class="mi-left"><h4>Elote</h4><p>Grilled corn, crema, cotija, chile powder, lime.</p></div><span class="price">$5.00</span></div>
+          <div class="menu-item"><div class="mi-left"><h4>Rice &amp; Beans</h4><p>Cilantro rice, refried beans.</p></div><span class="price">$5.50</span></div>
+          <div class="menu-item"><div class="mi-left"><h4>Extra Salsa Verde</h4><p>Roasted tomatillo, serrano, made fresh daily.</p></div><span class="price">$1.00</span></div>
+        </div>
+      </div>
+
+      <div class="menu-group" id="tab-drinks">
+        <div class="menu-list">
+          <div class="menu-item"><div class="mi-left"><h4>Horchata</h4><p>House-made, cinnamon, served over ice.</p></div><span class="price">$3.50</span></div>
+          <div class="menu-item"><div class="mi-left"><h4>Agua de Jamaica</h4><p>Hibiscus, lightly sweet.</p></div><span class="price">$3.50</span></div>
+          <div class="menu-item"><div class="mi-left"><h4>Mexican Coke</h4><p>Glass bottle, cane sugar.</p></div><span class="price">$3.00</span></div>
+          <div class="menu-item"><div class="mi-left"><h4>Jarritos</h4><p>Assorted flavors.</p></div><span class="price">$2.75</span></div>
+        </div>
+      </div>
+      <p style="margin-top:24px; font-family:var(--mono); font-size:0.78rem; color:#7a6b4c;">Prices reflect a typical $10–20 per-person visit. Menu and pricing can change day to day — call ahead to confirm.</p>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="section-head fade-up">
+        <span class="eyebrow">Reviews</span>
+        <h2>From the line, not a press kit</h2>
+      </div>
+      <div class="rev-summary fade-up">
+        <span class="rev-score">4.2</span>
+        <div>
+          <div class="stars" aria-hidden="true">★★★★☆</div>
+          <div class="count">Based on 18 Google reviews</div>
+        </div>
+      </div>
+      <div class="rev-grid">
+        <article class="rev-card fade-up">
+          <div class="rev-top">
+            <div>
+              <div class="rev-name">Gun Slinging Gringo</div>
+              <div class="rev-meta">Local Guide · 324 reviews · a year ago</div>
+            </div>
+          </div>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p>Says you know it's the right truck when the chef's got his hat on and knives sharpened before the rush even starts. The burrito is the standing order.</p>
+        </article>
+        <article class="rev-card fade-up">
+          <div class="rev-top">
+            <div>
+              <div class="rev-name">Michaél</div>
+              <div class="rev-meta">3 reviews · a year ago</div>
+            </div>
+          </div>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <p>Calls the food delicious and notes it's worth waiting through the busy stretches when orders stack up.</p>
+        </article>
+        <article class="rev-card fade-up">
+          <div class="rev-top">
+            <div>
+              <div class="rev-name">Damian Avila</div>
+              <div class="rev-meta">5 reviews · 2 years ago</div>
+            </div>
+          </div>
+          <div class="stars" aria-hidden="true">★☆☆☆☆</div>
+          <p>Had a rough experience with slow delivery and service that felt dismissive — a reminder that peak-hour waits are real.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="alt">
+    <div class="wrap">
+      <div class="section-head fade-up">
+        <span class="eyebrow">About</span>
+        <h2>The rooster stands his ground</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy fade-up">
+          <p>El Gallo Rey — "the rooster king" — has held the same corner on 86th St through every Bensonhurst season, serving the kind of taco truck menu that doesn't bother with a laminated menu board because everyone already knows what to order.</p>
+          <p>It's a small operation: one flat-top, one crew, orders called out loud. That means real waits at dinner rush, and it means the al pastor comes off the trompo instead of a warmer.</p>
+          <ul class="about-list">
+            <li>Dine-in</li>
+            <li>Curbside pickup</li>
+            <li>Delivery</li>
+            <li>Cash &amp; card</li>
+          </ul>
+        </div>
+        <div class="about-map fade-up">
+          <div class="addr">
+            1901 86th St<br>
+            Brooklyn, NY 11214<br>
+            JX4X+CX Brooklyn
+          </div>
+          <div>
+            <div class="hrs"><span>Mon–Thu</span><span>11 AM – 2 AM</span></div>
+            <div class="hrs"><span>Fri–Sat</span><span>11 AM – 2 AM</span></div>
+            <div class="hrs"><span>Sunday</span><span>11 AM – 2 AM</span></div>
+          </div>
+          <a class="btn btn-solid" style="justify-content:center;" href="https://www.google.com/maps/search/?api=1&query=1901+86th+St+Brooklyn+NY+11214" target="_blank" rel="noopener">Open in Maps</a>
+          <a class="btn btn-ghost" style="justify-content:center; border-color:#b89f66; color:#4a3d24;" href="tel:+19295596622">Call (929) 559-6622</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="30" cy="30" r="29" stroke="#eea836" stroke-width="2"/>
+        <path d="M18 40c2-10 6-16 12-16s10 6 12 16" stroke="#f4e8ca" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="foot-note">Tacos El Gallo Rey · 1901 86th St, Brooklyn, NY 11214</span>
+    </div>
+    <ul class="foot-links">
+      <li><a href="tel:+19295596622">(929) 559-6622</a></li>
+      <li><a href="https://www.google.com/maps/search/?api=1&query=1901+86th+St+Brooklyn+NY+11214" target="_blank" rel="noopener">Directions</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const burger = document.getElementById('burger');
+  const panel = document.getElementById('mobile-panel');
+  burger.addEventListener('click', () => {
+    const open = panel.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  const navBar = document.querySelector('.nav');
+  panel.querySelectorAll('a').forEach(a => a.addEventListener('click', (e) => {
+    const href = a.getAttribute('href');
+    panel.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    if (href && href.startsWith('#')) {
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const offset = navBar ? navBar.offsetHeight : 0;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset - 8;
+        // let the panel close first, then scroll
+        requestAnimationFrame(() => {
+          window.scrollTo({ top, behavior: 'smooth' });
+        });
+      }
+    }
+  }));
+
+  // Offset-aware smooth scroll for every in-page anchor link (nav, hero CTA, footer, etc.)
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    if (a.closest('#mobile-panel')) return; // handled separately above
+    a.addEventListener('click', (e) => {
+      const href = a.getAttribute('href');
+      const target = href && href.length > 1 ? document.querySelector(href) : null;
+      if (target) {
+        e.preventDefault();
+        const offset = navBarHeight();
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset - 8;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+  function navBarHeight() {
+    const nb = document.querySelector('.nav');
+    return nb ? nb.offsetHeight : 0;
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.fade-up');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revealObserver.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // Popular-times bar animation
+  const ptChart = document.getElementById('pt-chart');
+  const ptObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        ptChart.querySelectorAll('.fill').forEach(f => { f.style.height = f.dataset.h + '%'; });
+        ptObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  if (ptChart) ptObserver.observe(ptChart);
+
+  // Rooster walk divider — trigger once
+  const walker = document.getElementById('rooster-walk');
+  const walkObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { walker.classList.add('walk'); walkObserver.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  if (walker) walkObserver.observe(walker.closest('.divider'));
+
+  // Menu tabs
+  const tabs = document.querySelectorAll('.menu-tab');
+  const groups = document.querySelectorAll('.menu-group');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+      groups.forEach(g => g.classList.remove('active'));
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Active nav link on scroll
+  const sections = ['overview','menu','reviews','about'].map(id => document.getElementById(id));
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const match = document.querySelector('.nav-links a[href="#' + entry.target.id + '"]');
+        if (match) match.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4, rootMargin: '-80px 0px -60% 0px' });
+  sections.forEach(s => { if (s) navObserver.observe(s); });
+</script>
+</body>
+</html>
